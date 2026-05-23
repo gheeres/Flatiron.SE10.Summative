@@ -5,7 +5,12 @@ import { Button } from "../styles";
 
 function NavBar({ user, setUser }) {
   function handleLogoutClick() {
-    fetch("/logout", { method: "DELETE" }).then((r) => {
+    fetch("/logout", {
+      method: "DELETE",
+      headers: {
+        "Auth-Type": "session"
+      }
+    }).then((r) => {
       if (r.ok) {
         setUser(null);
       }

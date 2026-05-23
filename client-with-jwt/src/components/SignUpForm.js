@@ -16,6 +16,7 @@ function SignUpForm({ onLogin }) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Auth-Type": "jwt",
       },
       body: JSON.stringify({
         username,

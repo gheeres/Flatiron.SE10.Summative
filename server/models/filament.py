@@ -1,10 +1,10 @@
 from datetime import datetime
-from extensions import db
 import json
+from extensions import db
 
 class Filament(db.Model):
-  __tablename__ = "filaments"
-  
+  __tablename__ = 'filaments'
+
   id = db.Column(db.Integer, primary_key=True)
   manufacturer = db.Column(db.String(100), nullable=False)
   material_type = db.Column(db.String(50), nullable=False)
@@ -15,8 +15,8 @@ class Filament(db.Model):
   spool_weight = db.Column(db.Integer, default=1000)
   _attributes = db.Column('attributes', db.Text, default='[]')
   created_at = db.Column(db.DateTime, default=datetime.utcnow)
-  updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)  
-  
+  updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
   @property
   def attributes(self):
     return json.loads(self._attributes or '[]')
@@ -24,7 +24,7 @@ class Filament(db.Model):
   @attributes.setter
   def attributes(self, value):
     self._attributes = json.dumps(value)
-      
+
   def to_dict(self):
     return {
       'id': self.id,
@@ -38,4 +38,4 @@ class Filament(db.Model):
       'attributes': self.attributes,
       'created_at': self.created_at.isoformat(),
       'updated_at': self.updated_at.isoformat()
-    }    
+    }

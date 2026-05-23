@@ -8,7 +8,8 @@ function App() {
   useEffect(() => {
     fetch("/me", {
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("token")}`
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+        "Auth-Type": "jwt"
       }
     }).then((r) => {
       if (r.ok) {

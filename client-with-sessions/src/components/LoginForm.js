@@ -14,6 +14,7 @@ function LoginForm({ onLogin }) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Auth-Type": "session",
       },
       body: JSON.stringify({ username, password }),
     }).then((r) => {

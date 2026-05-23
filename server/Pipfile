@@ -4,20 +4,22 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
+flask-cors = "==4.0.0"
+bcrypt = "==4.1.2"
+pyjwt = "==2.8.0"
+python-dotenv = "==1.0.0"
 flask = "*"
-bcrypt = "*"
-pyjwt = "*"
-python-dotenv = "*"
 flask-sqlalchemy = "*"
 werkzeug = "*"
 marshmallow = "*"
 faker = "*"
-pytest = "*"
 flask-restful = "*"
+pytest = "*"
 flask-bcrypt = "*"
 flask-migrate = "*"
 
 [dev-packages]
+pytest = ">=8.0"
 
 [requires]
-python_version = "3.8"
+python_version = "3.11"

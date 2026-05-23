@@ -9,7 +9,7 @@ function Login({ onLogin }) {
 
   return (
     <Wrapper>
-      <Logo>My App</Logo>
+      <Logo>My App (JWT)</Logo>
       {showLogin ? (
         <>
           <LoginForm onLogin={onLogin} />
